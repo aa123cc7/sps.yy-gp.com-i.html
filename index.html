@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会员代开@ttj88888888</title>
+<style>
+  * { margin:0; padding:0; box-sizing: border-box; }
+  body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0d1130 100%);
+    min-height: 100vh; color: #fff; padding: 20px;
+  }
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 {
+    font-size: 28px;
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .countdown-bar {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 10px 24px;
+    font-size: 15px; backdrop-filter: blur(10px);
+  }
+  .countdown-bar .label { color: #aaa; }
+  .countdown-bar .time {
+    font-size: 22px; font-weight: bold;
+    font-family: 'Courier New', monospace;
+    color: #ffd200; min-width: 60px; text-align: center;
+  }
+  .countdown-bar .time.urgent { color: #ff4444; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.4; } }
+  .refresh-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; border: none; border-radius: 8px;
+    padding: 6px 16px; cursor: pointer; font-size: 13px; transition: transform .2s;
+  }
+  .refresh-btn:hover { transform: scale(1.05); }
+  .refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .section-title {
+    text-align: center; font-size: 20px; margin: 30px 0 16px;
+    color: #ffd200; letter-spacing: 2px;
+  }
+
+  .cards {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    max-width: 1100px; margin: 0 auto 10px;
+  }
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 24px 28px; width: 320px;
+    text-align: center; backdrop-filter: blur(12px);
+    transition: transform .3s; position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card.newest {
+    border-color: rgba(255,210,0,0.4);
+    box-shadow: 0 0 30px rgba(255,210,0,0.1);
+  }
+  .card.newest::before {
+    content: '最新'; position: absolute; top: 12px; right: -28px;
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    color: #1a1a3e; font-size: 11px; font-weight: bold;
+    padding: 2px 32px; transform: rotate(45deg);
+  }
+  .card .period { font-size: 13px; color: #888; margin-bottom: 6px; }
+  .card .datetime { font-size: 12px; color: #666; margin-bottom: 16px; }
+  .balls { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+  .ball {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: bold; color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    animation: popIn .4s ease-out both;
+  }
+  .ball:nth-child(1) { animation-delay: .1s; }
+  .ball:nth-child(2) { animation-delay: .25s; }
+  .ball:nth-child(3) { animation-delay: .4s; }
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .n0 { background: linear-gradient(135deg, #636e72, #2d3436); }
+  .n1 { background: linear-gradient(135deg, #e17055, #d63031); }
+  .n2 { background: linear-gradient(135deg, #00b894, #00cec9); }
+  .n3 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+  .n4 { background: linear-gradient(135deg, #fdcb6e, #f39c12); }
+  .n5 { background: linear-gradient(135deg, #e84393, #fd79a8); }
+  .n6 { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+  .n7 { background: linear-gradient(135deg, #2d3436, #636e72); }
+  .n8 { background: linear-gradient(135deg, #e67e22, #f39c12); }
+  .n9 { background: linear-gradient(135deg, #8e44ad, #c39bd3); }
+  .sum-row {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 14px; font-size: 14px; color: #ccc;
+  }
+  .sum-val { font-size: 22px; font-weight: bold; color: #ffd200; }
+  .tags { display: flex; justify-content: center; gap: 10px; }
+  .tag { padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+  .tag.big  { background: rgba(231,76,60,0.25); color: #e74c3c; border: 1px solid rgba(231,76,60,0.4); }
+  .tag.small { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.35); }
+  .tag.odd  { background: rgba(241,196,15,0.2); color: #f1c40f; border: 1px solid rgba(241,196,15,0.35); }
+  .tag.even { background: rgba(52,152,219,0.2); color: #3498db; border: 1px solid rgba(52,152,219,0.35); }
+
+  .formula-box {
+    max-width: 800px; margin: 0 auto 30px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 28px 32px; backdrop-filter: blur(12px);
+  }
+  .formula-desc {
+    text-align: center; color: #999; font-size: 13px; margin-bottom: 20px; line-height: 1.8;
+  }
+  .formula-rows { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+  .formula-row {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    font-size: 16px; flex-wrap: wrap;
+  }
+  .formula-row .f-label { color: #aaa; font-size: 14px; min-width: 90px; text-align: right; }
+  .formula-row .f-nums { display: flex; gap: 8px; }
+  .formula-row .f-num {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: bold; color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .formula-row .f-op { font-size: 22px; color: #ffd200; font-weight: bold; margin: 0 4px; }
+  .formula-row .f-eq { font-size: 18px; color: #888; margin: 0 6px; }
+  .formula-row .f-result { font-size: 24px; font-weight: bold; color: #ffd200; }
+  .formula-row .f-src { color: #888; font-size: 12px; width: 100%; text-align: center; margin-top: 2px; }
+
+  .kill-box {
+    text-align: center; margin-top: 18px;
+    padding: 18px; background: rgba(0,0,0,0.25); border-radius: 12px;
+  }
+  .kill-box .kill-title { color: #aaa; font-size: 14px; margin-bottom: 10px; }
+  .kill-box .kill-result { font-size: 28px; font-weight: bold; margin-bottom: 8px; }
+  .kill-box .kill-result.kill-big-odd  { color: #e74c3c; }
+  .kill-box .kill-result.kill-big-even { color: #3498db; }
+  .kill-box .kill-result.kill-sm-odd   { color: #f1c40f; }
+  .kill-box .kill-result.kill-sm-even  { color: #2ecc71; }
+  .kill-box .kill-detail { color: #888; font-size: 13px; }
+
+  .history-box {
+    max-width: 1100px; margin: 0 auto 30px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 24px; backdrop-filter: blur(12px);
+    overflow-x: auto;
+  }
+  .stats-row {
+    display: flex; justify-content: center; gap: 30px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .stat-item {
+    text-align: center; padding: 10px 20px;
+    background: rgba(255,255,255,0.05); border-radius: 10px;
+  }
+  .stat-item .stat-val { font-size: 24px; font-weight: bold; }
+  .stat-item .stat-label { font-size: 12px; color: #888; margin-top: 2px; }
+
+  .history-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .history-table th {
+    background: rgba(255,210,0,0.1);
+    color: #ffd200; padding: 10px 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: center; white-space: nowrap;
+  }
+  .history-table td {
+    padding: 8px 6px; text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    white-space: nowrap; vertical-align: middle;
+  }
+  .history-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .balls-sm { display: inline-flex; gap: 4px; justify-content: center; align-items: center; }
+  .ball-sm {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: bold; color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .result-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 12px;
+    font-weight: bold; font-size: 13px; min-width: 70px;
+  }
+  .result-badge.hit  {
+    background: rgba(46,204,113,0.3); color: #2ecc71;
+    border: 1px solid rgba(46,204,113,0.5);
+    box-shadow: 0 0 10px rgba(46,204,113,0.2);
+  }
+  .result-badge.miss{
+    background: rgba(231,76,60,0.3); color: #e74c3c;
+    border: 1px solid rgba(231,76,60,0.5);
+    box-shadow: 0 0 10px rgba(231,76,60,0.2);
+  }
+  .result-badge.pending { background: rgba(255,210,0,0.15); color: #ffd200; }
+
+  .kill-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 10px;
+    font-weight: bold; font-size: 12px; white-space: nowrap;
+  }
+
+  .status { text-align: center; color: #888; font-size: 13px; margin-bottom: 16px; min-height: 20px; }
+  .error-msg {
+    color: #e74c3c; background: rgba(231,76,60,0.1);
+    border: 1px solid rgba(231,76,60,0.3); border-radius: 8px;
+    padding: 8px 16px; display: inline-block; margin-top: 8px;
+  }
+  .footer { text-align: center; color: #555; font-size: 12px; margin-top: 10px; }
+
+  .clear-btn {
+    background: rgba(231,76,60,0.3); color: #e74c3c;
+    border: 1px solid rgba(231,76,60,0.4);
+    border-radius: 8px; padding: 6px 16px; cursor: pointer; font-size: 13px;
+    margin-left: 10px;
+  }
+  .clear-btn:hover { background: rgba(231,76,60,0.5); }
+
+  @keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-30px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .card.fresh { animation: slideDown .5s ease-out both; }
+
+  @media (max-width: 768px) {
+    .cards { flex-direction: column; align-items: center; }
+    .card { width: 100%; max-width: 360px; }
+    .header h1 { font-size: 22px; }
+    .formula-box { padding: 20px 16px; }
+    .history-box { padding: 12px; }
+    .result-badge { min-width: 60px; padding: 3px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎰C</h1>
+  <div class="countdown-bar">
+    <span class="label">⏱ 距下期开奖：</span>
+    <span class="time" id="countdown">--:--</span>
+    <span class="label" id="countdownLabel">加载中...</span>
+    <button class="refresh-btn" id="refreshBtn" onclick="fetchData()">立即刷新</button>
+  </div>
+</div>
+
+<div class="status" id="status"></div>
+
+<div class="section-title">📊 最近 3 期开奖记录</div>
+<div class="cards" id="cards"></div>
+
+<div class="section-title">🧮 公式杀号预测（预测下一期）</div>
+<div class="formula-box" id="formulaBox">
+  <div class="formula-desc">
+    取最新三期<b>尾数</b> × π × e - 最新一期和值 → 取小数点后三位<br>
+    <b>例：尾数6 × π × e - 16 = 35.272... → 取272</b>
+  </div>
+  <div class="formula-rows" id="formulaRows">
+    <div style="text-align:center;color:#666;">等待数据加载...</div>
+  </div>
+  <div class="kill-box" id="killBox">
+    <div class="kill-title">🎯 预测下期杀号</div>
+    <div class="kill-result" id="killResult">--</div>
+    <div class="kill-detail" id="killDetail">暂无数据</div>
+  </div>
+</div>
+
+<div class="section-title">
+  📋验证记录
+  <button class="clear-btn" onclick="clearHistory()">清空记录</button>
+</div>
+<div class="history-box">
+  <div class="stats-row" id="statsRow">
+    <div class="stat-item">
+      <div class="stat-val" id="statTotal" style="color:#fff;">0</div>
+      <div class="stat-label">总预测</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="statHit" style="color:#2ecc71;">0</div>
+      <div class="stat-label">杀对</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="statMiss" style="color:#e74c3c;">0</div>
+      <div class="stat-label">杀错</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="statRate" style="color:#ffd200;">--</div>
+      <div class="stat-label">正确率</div>
+    </div>
+  </div>
+  <table class="history-table" id="historyTable">
+    <thead>
+      <tr>
+        <th>预测期号</th>
+        <th>预测杀号</th>
+        <th>实际开奖期号</th>
+        <th>开奖号码</th>
+        <th>三球之和</th>
+        <th>实际大小单双</th>
+        <th>结果</th>
+      </tr>
+    </thead>
+    <tbody id="historyBody">
+      <tr><td colspan="7" style="color:#666;padding:20px;">等待数据加载...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <p>@ttj88888888 &nbsp;|&nbsp; 自动刷新 &nbsp;|&nbsp; 仅供参考</p>
+</div>
+
+<script>
+const API = 'https://pc28.help/api/kj.json?nbr=300';
+const PI = Math.PI;   // 3.141592653589793
+const E  = Math.E;    // 2.718281828459045
+let lastFirstNbr = '';
+let countdownSec = 0;
+let timerInterval = null;
+
+let history = [];
+
+function loadHistory() {
+  try {
+    const saved = localStorage.getItem('pc28_kill_history_v5');
+    if (saved) history = JSON.parse(saved);
+  } catch(e) {}
+}
+function saveHistory() {
+  try { localStorage.setItem('pc28_kill_history_v5', JSON.stringify(history)); } catch(e) {}
+}
+function clearHistory() {
+  if (confirm('确定清空所有历史记录？')) {
+    history = [];
+    saveHistory();
+    renderHistory();
+  }
+}
+
+function numClass(n) { return 'n' + n; }
+function parseNums(str) { return str.split('+').map(Number); }
+
+function getComboCls(combo) {
+  if (combo === '大单') return 'kill-big-odd';
+  if (combo === '大双') return 'kill-big-even';
+  if (combo === '小单') return 'kill-sm-odd';
+  return 'kill-sm-even';
+}
+
+function renderCard(item, isNewest, isFresh) {
+  const nums = parseNums(item.number);
+  const combo = item.combination || '';
+  let html = `<div class="card ${isNewest ? 'newest' : ''} ${isFresh ? 'fresh' : ''}">`;
+  html += `<div class="period">第 ${item.nbr} 期</div>`;
+  html += `<div class="datetime">${item.date} ${item.time}</div>`;
+  html += `<div class="balls">`;
+  nums.forEach(n => { html += `<div class="ball ${numClass(n)}">${n}</div>`; });
+  html += `</div>`;
+  html += `<div class="sum-row">三球之和 = <span class="sum-val">${item.num}</span> <span style="color:#666;font-size:12px;">(尾数${item.num % 10})</span></div>`;
+  html += `<div class="tags">`;
+  html += `<span class="tag ${combo.includes('大')?'big':'small'}">${combo.includes('大')?'大':'小'}</span>`;
+  html += `<span class="tag ${combo.includes('单')?'odd':'even'}">${combo.includes('单')?'单':'双'}</span>`;
+  html += `</div></div>`;
+  return html;
+}
+
+function renderCards(data) {
+  const container = document.getElementById('cards');
+  const three = data.slice(0, 3);
+  container.innerHTML = three.map((item, i) => {
+    const isFresh = i === 0 && lastFirstNbr && item.nbr !== lastFirstNbr;
+    return renderCard(item, i === 0, isFresh);
+  }).join('');
+}
+
+// ===== 新公式 =====
+// 取最新三期尾数 × π × e - 最新一期和值 → 取小数点后三位
+function runFormula(data) {
+  if (data.length < 3) return;
+
+  const sum1 = data[0].num;  // 最新一期和值
+  const sum2 = data[1].num;  // 第二期
+  const sum3 = data[2].num;  // 第三期
+
+  // 取尾数（个位数）
+  const tail1 = sum1 % 10;
+  const tail2 = sum2 % 10;
+  const tail3 = sum3 % 10;
+
+  // 用最新一期的尾数来算（你说的"尾数"）
+  const tail = tail1;
+
+  // 尾数 × π × e
+  const pieResult = tail * PI * E;
+
+  // 减去最新一期和值
+  const subtracted = pieResult - sum1;
+
+  // 取小数点后三位数字
+  // 比如 35.272... → 272
+  const absVal = Math.abs(subtracted);
+  const decimalPart = absVal - Math.floor(absVal);
+  const threeDigits = Math.floor(decimalPart * 1000); // 取三位小数整数
+
+  // 把三位小数拆散相加得最终杀号依据
+  const digitSum = String(threeDigits).padStart(3, '0').split('').reduce((a, b) => a + Number(b), 0);
+
+  renderFormula(tail1, tail2, tail3, sum1, pieResult, subtracted, threeDigits, digitSum, data);
+
+  const kill = getKillResult(digitSum);
+  const currentNbr = data[0].nbr;
+  const targetNbr = String(Number(currentNbr) + 1);
+
+  const alreadyExists = history.find(h => h.targetNbr === targetNbr);
+  if (!alreadyExists) {
+    let killType = '';
+    if (kill.text.includes('杀大单')) killType = '大单';
+    else if (kill.text.includes('杀大双')) killType = '大双';
+    else if (kill.text.includes('杀小单')) killType = '小单';
+    else if (kill.text.includes('杀小双')) killType = '小双';
+    
+    history.unshift({
+      predictNbr: currentNbr,
+      targetNbr: targetNbr,
+      killText: killType,
+      killCls: kill.cls,
+      actualNumber: '',
+      actualNum: '',
+      actualCombo: '',
+      result: 'pending'
+    });
+    if (history.length > 50) history = history.slice(0, 50);
+    saveHistory();
+  }
+  renderHistory();
+}
+
+function renderFormula(t1, t2, t3, sum1, pieResult, subtracted, threeDigits, digitSum, data) {
+  const rows = document.getElementById('formulaRows');
+
+  // 显示计算用的尾数（最新一期）
+  rows.innerHTML = `
+    <div class="formula-row">
+      <span class="f-label">三期尾数</span>
+      <span class="f-result">第${data[0].nbr}期尾数=${t1}，第${data[1].nbr}期尾数=${t2}，第${data[2].nbr}期尾数=${t3}</span>
+    </div>
+    <div class="formula-row">
+      <span class="f-label">取最新尾数</span>
+      <span class="f-result" style="font-size:28px;">${t1}</span>
+    </div>
+    <div class="formula-row" style="margin-top:8px;">
+      <span class="f-label">×π×e</span>
+      <span class="f-result">${t1} × π(${PI.toFixed(5)}) × e(${E.toFixed(5)})</span>
+      <span class="f-eq">=</span>
+      <span class="f-result" style="font-size:26px;">${pieResult.toFixed(6)}</span>
+    </div>
+    <div class="formula-row">
+      <span class="f-label">减最新和值</span>
+      <span class="f-result">${pieResult.toFixed(6)} - ${sum1}</span>
+      <span class="f-eq">=</span>
+      <span class="f-result" style="font-size:26px;">${subtracted.toFixed(6)}</span>
+    </div>
+    <div class="formula-row" style="margin-top:8px;">
+      <span class="f-label">取小数三位</span>
+      <span class="f-result">.${(Math.abs(subtracted) - Math.floor(Math.abs(subtracted))).toFixed(6).slice(2)}</span>
+      <span class="f-eq">→</span>
+      <span class="f-result" style="font-size:30px;">${String(threeDigits).padStart(3,'0')}</span>
+    </div>
+    <div class="formula-row">
+      <span class="f-label">拆散相加</span>
+      <span style="color:#888;font-size:15px;">${String(threeDigits).padStart(3,'0').split('').join(' + ')}</span>
+      <span class="f-op">=</span>
+      <span class="f-result" style="font-size:34px;">${digitSum}</span>
+    </div>
+    <div class="formula-row">
+      <span class="f-src">最终杀号依据：${digitSum}</span>
+    </div>
+  `;
+  renderKill(digitSum);
+}
+
+function getKillResult(num) {
+  // 把digitSum映射到杀号
+  // digitSum范围可能是0-27
+  if ([1,3,5,7,9,11,13].includes(num)) {
+    return { text: '杀大单', cls: 'kill-big-odd', detail: `${num} → 杀大单` };
+  }
+  if ([0,2,4,6,8,10,12].includes(num)) {
+    return { text: '杀大双', cls: 'kill-big-even', detail: `${num} → 杀大双` };
+  }
+  if ([15,17,19,21,23,25,27].includes(num)) {
+    return { text: '杀小单', cls: 'kill-sm-odd', detail: `${num} → 杀小单` };
+  }
+  if ([14,16,18,20,22,24,26].includes(num)) {
+    return { text: '杀小双', cls: 'kill-sm-even', detail: `${num} → 杀小双` };
+  }
+  // 如果不在范围内，按奇偶简单兜底
+  if (num % 2 === 1) {
+    return { text: '杀大单', cls: 'kill-big-odd', detail: `${num} → 兜底杀大单` };
+  } else {
+    return { text: '杀大双', cls: 'kill-big-even', detail: `${num} → 兜底杀大双` };
+  }
+}
+
+function renderKill(num) {
+  const result = getKillResult(num);
+  const el = document.getElementById('killResult');
+  const detail = document.getElementById('killDetail');
+  el.textContent = result.text;
+  el.className = 'kill-result ' + result.cls;
+  detail.textContent = result.detail;
+}
+
+// 杀X，实际开了X = 杀错(miss)；杀X，实际开了别的 = 杀对(hit)
+function settleHistory(data) {
+  for (let i = 0; i < history.length; i++) {
+    const h = history[i];
+    if (h.result !== 'pending') continue;
+    const actual = data.find(d => d.nbr === h.targetNbr);
+    if (!actual) continue;
+    
+    h.actualNumber = actual.number;
+    h.actualNum = actual.num;
+    h.actualCombo = actual.combination || '';
+    
+    if (h.actualCombo === h.killText) {
+      h.result = 'miss';  // 开了被杀的，杀错了
+    } else {
+      h.result = 'hit';   // 没开被杀的，杀对了
+    }
+  }
+  saveHistory();
+  renderHistory();
+}
+
+function renderHistory() {
+  const tbody = document.getElementById('historyBody');
+  if (history.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="color:#666;padding:20px;">暂无历史记录</td></tr>';
+  } else {
+    tbody.innerHTML = history.map(h => {
+      const nums = h.actualNumber ? parseNums(h.actualNumber) : [];
+      const numHtml = nums.length ?
+        `<div class="balls-sm">${nums.map(n => `<div class="ball-sm ${numClass(n)}">${n}</div>`).join('')}</div>` : '-';
+      const comboHtml = h.actualCombo ?
+        `<span class="kill-badge ${getComboCls(h.actualCombo)}">${h.actualCombo}</span>` : '-';
+
+      let resultHtml = '';
+      if (h.result === 'pending') {
+        resultHtml = `<span class="result-badge pending">待开奖</span>`;
+      } else if (h.result === 'hit') {
+        resultHtml = `<span class="result-badge hit">✓ 杀对</span>`;
+      } else {
+        resultHtml = `<span class="result-badge miss">✗ 杀错</span>`;
+      }
+
+      return `<tr>
+        <td style="font-weight:bold;">${h.predictNbr}</td>
+        <td><span class="kill-badge ${h.killCls}">杀${h.killText}</span></td>
+        <td>${h.actualNbr || h.targetNbr}</td>
+        <td>${numHtml}</td>
+        <td>${h.actualNum || '-'}</td>
+        <td>${comboHtml}</td>
+        <td>${resultHtml}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  const total = history.filter(h => h.result !== 'pending').length;
+  const hit = history.filter(h => h.result === 'hit').length;
+  const miss = history.filter(h => h.result === 'miss').length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statHit').textContent = hit;
+  document.getElementById('statMiss').textContent = miss;
+  document.getElementById('statRate').textContent = total > 0 ? (hit/total*100).toFixed(1) + '%' : '--';
+}
+
+function startCountdown(seconds) {
+  countdownSec = seconds;
+  clearInterval(timerInterval);
+  updateCountdownUI();
+  timerInterval = setInterval(() => {
+    countdownSec--;
+    if (countdownSec <= 0) {
+      countdownSec = 0;
+      clearInterval(timerInterval);
+      setStatus('⏰ 倒计时归零，正在获取最新开奖...', false);
+      fetchData();
+      return;
+    }
+    updateCountdownUI();
+  }, 1000);
+}
+function updateCountdownUI() {
+  const el = document.getElementById('countdown');
+  const label = document.getElementById('countdownLabel');
+  const mins = Math.floor(countdownSec / 60);
+  const secs = countdownSec % 60;
+  el.textContent = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+  el.classList.toggle('urgent', countdownSec <= 30);
+  label.textContent = countdownSec <= 30 ? '即将开奖！' : '后开奖';
+}
+function setStatus(msg, isError) {
+  const el = document.getElementById('status');
+  el.innerHTML = isError ? `<span class="error-msg">${msg}</span>` : msg;
+}
+
+async function fetchData() {
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  setStatus('正在拉取数据...', false);
+  try {
+    const resp = await fetch(API);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const json = await resp.json();
+    if (json.message !== 'success' || !Array.isArray(json.data)) throw new Error('接口返回异常');
+
+    if (json.data.length > 0) {
+      const newNbr = json.data[0].nbr;
+      lastFirstNbr = newNbr;
+
+      settleHistory(json.data);
+      renderCards(json.data);
+      if (json.data.length >= 3) runFormula(json.data);
+    }
+
+    if (json.countdown) {
+      const parts = json.countdown.split(':');
+      startCountdown(Number(parts[0])*60 + Number(parts[1]));
+    }
+    setStatus(`✅ 数据已更新 · ${new Date().toLocaleTimeString('zh-CN')}`, false);
+  } catch (err) {
+    console.error(err);
+    setStatus('❌ 拉取失败：' + err.message + '，30 秒后自动重试', true);
+    setTimeout(fetchData, 30000);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+loadHistory();
+renderHistory();
+fetchData();
+</script>
+</body>
+  </html>
